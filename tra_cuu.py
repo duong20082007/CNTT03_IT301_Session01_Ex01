@@ -6,14 +6,12 @@ def find_order(orders, code):
     # Đơn "Đã hủy" coi như không có. Không tìm thấy thì trả về (None, số đơn đã xét).
     i = 0
     checked = 0
-    while i < len(orders) - 1:
-        if orders[i]["status"] == "Đã hủy":
-            continue
+    while i < len(orders):
         checked += 1
-        if orders[i]["code"] == code:
+        if orders[i]["status"] != "Đã hủy" and orders[i]["code"] == code:
             return i, checked
         i += 1
-    return -1, checked
+    return None, checked
 
 
 if __name__ == "__main__":
